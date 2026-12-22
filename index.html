@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b14">
+    <title>Laporan Serah Terima Perangkat</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        :root {
+            --bg-dark: #070b14;
+            --card-bg: #0f172a;
+            --input-bg: #1e293b;
+            --border-color: #334155;
+            --blue-glow: #38bdf8;
+            --blue-primary: #0284c7;
+            --blue-accent: #0ea5e9;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at top center, rgba(14, 165, 233, 0.15), transparent 60%);
+            color: var(--text-main);
+            margin: 0;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            align-items: center;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            box-shadow: 0 0 25px rgba(2, 132, 199, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            width: 100%;
+            max-width: 440px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: var(--text-main);
+            font-size: 20px;
+            text-align: center;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+            padding-bottom: 14px;
+            text-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #cbd5e1;
+            font-size: 13px;
+            letter-spacing: 0.3px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 15px;
+            box-sizing: border-box;
+            background-color: var(--input-bg);
+            color: var(--text-main);
+            transition: all 0.25s ease;
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        input:focus:not([readonly]) {
+            outline: none;
+            border-color: var(--blue-glow);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+            background-color: #162032;
+        }
+
+        input[readonly] {
+            background-color: rgba(15, 23, 42, 0.8);
+            border-color: rgba(56, 189, 248, 0.3);
+            color: var(--blue-glow);
+            font-weight: 600;
+            cursor: default;
+        }
+
+        input[type="file"] {
+            padding: 9px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        input[type="file"]::file-selector-button {
+            background-color: rgba(14, 165, 233, 0.15);
+            color: var(--blue-glow);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin-right: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            background-color: rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        button {
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-submit {
+            flex: 3;
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-accent));
+            color: #ffffff;
+            box-shadow: 0 0 18px rgba(14, 165, 233, 0.45);
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.75);
+            transform: translateY(-1px);
+        }
+
+        .btn-reset {
+            flex: 1;
+            background-color: var(--input-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-reset:hover {
+            color: var(--text-main);
+            border-color: #64748b;
+        }
+
+        .preview-img {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.2);
+            display: none;
+            object-fit: contain;
+        }
+
+        .note {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 14px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .note b {
+            color: var(--blue-glow);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>⚡ Input Data Perangkat</h2>
+    <form id="laporanForm">
+        <div class="form-group">
+            <label for="tanggal">Tanggal (Otomatis Hari Ini)</label>
+            <input type="text" id="tanggal" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="noInternet">Nomor Internet</label>
+            <input type="number" id="noInternet" placeholder="Contoh: 12234567890" required>
+        </div>
+
+        <div class="form-group">
+            <label for="snLama">SN Lama</label>
+            <input type="text" id="snLama" placeholder="Masukkan SN Lama" required>
+        </div>
+
+        <div class="form-group">
+            <label for="snBaru">SN Baru</label>
+            <input type="text" id="snBaru" placeholder="Masukkan SN Baru" required>
+        </div>
+
+        <div class="form-group">
+            <label for="petugasWh">Petugas WH</label>
+            <input type="text" id="petugasWh" value="Muhammad Sekhu" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="petugasSerah">Petugas yang Menyerahkan</label>
+            <input type="text" id="petugasSerah" value="Abdilah" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="fotoEviden">Foto Eviden (Dari Galeri)</label>
+            <input type="file" id="fotoEviden" accept="image/*" required>
+            <img id="preview" class="preview-img" alt="Preview Foto">
+        </div>
+
+        <div class="btn-group">
+            <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+            <button type="submit" class="btn-submit">Buka & Kirim via Telegram</button>
+        </div>
+    </form>
+    <p class="note">Saat tombol ditekan, menu berbagi HP akan terbuka beserta foto & teks otomatis. Pilih ikon <b>Telegram</b> lalu pilih grup/kontak tujuan.</p>
+</div>
+
+<script>
+    function setTanggalHariIni() {
+        const today = new Date();
+        const dd = String(today.getDate()).padStart(2, '0');
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const yyyy = today.getFullYear();
+        document.getElementById('tanggal').value = `${dd}/${mm}/${yyyy}`;
+    }
+
+    setTanggalHariIni();
+
+    const fotoInput = document.getElementById('fotoEviden');
+    const previewImg = document.getElementById('preview');
+
+    fotoInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                previewImg.style.display = 'block';
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', function() {
+        document.getElementById('laporanForm').reset();
+        setTanggalHariIni();
+        previewImg.style.display = 'none';
+        previewImg.src = '';
+    });
+
+    document.getElementById('laporanForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const tanggal = document.getElementById('tanggal').value;
+        const noInternet = document.getElementById('noInternet').value;
+        const snLama = document.getElementById('snLama').value;
+        const snBaru = document.getElementById('snBaru').value;
+        const petugasWh = document.getElementById('petugasWh').value;
+        const petugasSerah = document.getElementById('petugasSerah').value;
+        const fileFoto = fotoInput.files[0];
+
+        const formatPesan = 
+`📋 LAPORAN SERAH TERIMA PERANGKAT
+
+📅 Tanggal: ${tanggal}
+🌐 No. Internet: ${noInternet}
+📟 SN Lama: ${snLama}
+🆕 SN Baru: ${snBaru}
+🏢 Petugas WH: ${petugasWh}
+👷 Diserahkan Oleh: ${petugasSerah}`;
+
+        if (navigator.canShare && navigator.canShare({ files: [fileFoto] })) {
+            try {
+                await navigator.share({
+                    files: [fileFoto],
+                    text: formatPesan
+                });
+            } catch (error) {
+                console.log("Berbagi dibatalkan:", error);
+            }
+        } else {
+            alert("Perangkat ini tidak mendukung lampiran foto otomatis. Teks disalin & membuka Telegram.");
+            navigator.clipboard.writeText(formatPesan);
+            const encodedText = encodeURIComponent(formatPesan);
+            window.open(`https://t.me{encodedText}`, '_blank');
+        }
+    });
+</script>
+
+</body>
+</html>
