@@ -1,24 +1,25 @@
 {
+  "id": "/InputTA-app/",
   "name": "Laporan Serah Terima Perangkat",
   "short_name": "Laporan WH",
   "description": "Aplikasi input laporan serah terima perangkat ke Telegram",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/InputTA-app/index.html",
+  "scope": "/InputTA-app/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#070b14",
   "theme_color": "#070b14",
   "icons": [
     {
-      "src": "./icon-192.svg",
+      "src": "/InputTA-app/icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "./icon-logo.svg",
+      "src": "/InputTA-app/icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
