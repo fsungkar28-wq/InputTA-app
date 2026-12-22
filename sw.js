@@ -1,9 +1,12 @@
-const CACHE_NAME = 'laporan-wh-v1';
+const CACHE_NAME = 'laporan-wh-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  './icon-512.svg'
+  './icon-192.svg',
+  './icon-logo.svg'
+];
+
 ];
 
 // 1. Install Service Worker & simpan file ke cache HP
